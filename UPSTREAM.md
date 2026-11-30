@@ -67,3 +67,9 @@ DLMM: updated V2 effective-price integration notes. Added V2 effective stored/pr
 Limitorder and DCA integration guidance remains unchanged. No new aggregator API or SDK compatibility claim is made.
 
 Validation: skill format, local Markdown links, and DLMM effective-price ABI comparison to production source. Prior SDK pins remain historical tested snapshots; no SDK version bump, chain submission, live deployment attestation, funded simulation or contract build/test was performed.
+
+## DLMM v11 correction (2026-11-30)
+
+Supersedes the earlier v10/Router-v7 snapshot above. Mainnet UpgradeCap JSON directly confirmed DLMM version 11 at `0xd556a2571807fd67c1ad2aacd8f599db71da558edaef992caa64de96f5ce3cb5` and Router version 9 at `0x9a995ad6e55a9f31dbf78d1862afa4dcb7d05f1cbc9f3193ad36d5b4db0a8663`. Capability IDs and repeatable read query are documented in the v11 reference. Updated address tables, full-width growth/checkpoint guidance, zero-payout withdrawal behavior and bounded liquidity ABI. No administrator procedures are included. Historical `dlmm-v0.10.1` is superseded by the corrected `dlmm-v0.11.0` release; existing tags are not moved.
+
+Validation: live read-only UpgradeCap query, production bounded-liquidity ABI comparison, skill format and Markdown links. No funds, signing, deployment or SDK v11 compatibility test was performed.

@@ -64,4 +64,4 @@ The on-chain transaction reverts when the realized swap result violates `amount_
 
 For custom routing logic, call `pool::flash_swap` + `pool::repay_flash_swap` directly instead of the router. The router wraps this borrow/repay loan for you in the standard `swap_a2b` / `swap_b2a` paths.
 
-For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v10.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
+For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v11.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
