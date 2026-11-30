@@ -23,7 +23,7 @@ const sdk = CetusDcaSDK.createSDK(dcaMainnet)
 sdk.setSenderAddress(walletAddress)
 ```
 
-Version snapshot: 2026-10-26. Configuration is exported by the DCA SDK, not common-sdk. Sui 2.x clients use gRPC/GraphQL. The SDK config's `dca.version` is 2 although its target matches local `Published.toml` v4: do not use that field as a live gate check. See [deployment provenance](reference/contracts.md#deployment-provenance).
+Version snapshot: 2026-10-26. Configuration is exported by the DCA SDK, not common-sdk. Sui 2.x clients use gRPC/GraphQL. The SDK config's `dca.version` is 2 although its target matches `Published.toml` v4: do not use that field as a live gate check. See [deployment provenance](reference/contracts.md#deployment-provenance).
 
 ## Choose the operation
 

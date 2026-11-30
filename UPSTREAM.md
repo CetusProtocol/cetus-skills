@@ -40,20 +40,30 @@ No wallet signing, on-chain transaction submission, funded integration test, or 
 
 ## Limit-order and DCA skills (2026-10-26)
 
-Added `cetus-limitorder` and `cetus-dca` from the user-provided local `cetus-clmm-sui` checkout at commit `6909b262aac6b54013df8efd967d359b46512feb`. Read `limitorder/sources/{limit_order,config}.move`, `cetus_dca/sources/{order,config}.move`, and each package's publication metadata. The contract checkout was not modified. Each new skill's contract reference records SHA-256 source fingerprints and exact production entrypoint signatures; test-only helpers are excluded.
+Added `cetus-limitorder` and `cetus-dca` with production interface references and published SDK configuration. Test-only helpers are excluded.
 
 Compared published npm `latest` tarballs for [limit-sdk 1.2.6](https://registry.npmjs.org/@cetusprotocol/limit-sdk/1.2.6) and [dca-sdk 1.2.5](https://registry.npmjs.org/@cetusprotocol/dca-sdk/1.2.5), including declarations, builders, utilities, and source-map mainnet configuration. Examples pin common-sdk 1.4.3 and Sui 2.31.2. Limit SDK also requires `blakejs`.
 
 Deployment differences are explicit:
 
-- Local limitorder `Published.toml` / `Move.toml` records v3 (`0x37d628…`), local config source has gate VERSION 4, and limit-sdk 1.2.6 targets configured v4 (`0xd36484…`). ABI/source equality to that target was not verified.
+- Limitorder `Published.toml` / `Move.toml` records v3 (`0x37d628…`), config source has gate VERSION 4, and limit-sdk 1.2.6 targets configured v4 (`0xd36484…`). ABI/source equality to that target was not verified.
 - Local DCA publication and source gate are v4 (`0xa893af…`); the SDK targets that address but retains `dca.version = 2`. This field is not live deployment/version-gate proof.
 - DCA SDK config does not supply signing-service endpoints or the protocol fee-vault object ID. The same-version README documents the official opening quote endpoint `GET https://api-sui.cetus.zone/dca/quote`; keeper threshold signing remains a separate integration. The fee-vault object ID must be resolved from deployment events/records.
 
-Validation for the additions: skill frontmatter validation, local Markdown links, exact production signature comparison, strict TypeScript checking of all 10 new example blocks, and offline SDK builder inspection of 7 paths against the local ABI. The builder smoke checks cover limit-order place/claim/cancel (with fixture pair-indexer lookup), DCA open/withdraw/cancel, inverse-rate encoding and Sui PTB argument layout. This does not test oracle authenticity, keeper authorization, funded simulation, on-chain fills, or contract deployment. No signing, submission, new Move build/test, or source-verification run was performed. Earlier verification results above remain scoped to their original date and SDKs.
+Validation for the additions: skill frontmatter validation, local Markdown links, exact production signature comparison, strict TypeScript checking of all 10 new example blocks, and offline SDK builder inspection of 7 paths against the production interface. The builder smoke checks cover limit-order place/claim/cancel (with fixture pair-indexer lookup), DCA open/withdraw/cancel, inverse-rate encoding and Sui PTB argument layout. This does not test oracle authenticity, keeper authorization, funded simulation, on-chain fills, or contract deployment. No signing, submission, new Move build/test, or source-verification run was performed. Earlier verification results above remain scoped to their original date and SDKs.
 
 ### DCA opening quote review correction (2026-10-27)
 
-The initial skill missed the official quote API documented in the [dca-sdk 1.2.5 README](https://unpkg.com/@cetusprotocol/dca-sdk@1.2.5/README.md). Added GET `/dca/quote` request parameters, HTTP/business-error handling, and complete response-to-builder mapping. Frequency/count remain the request values; `per_cycle_in_amount_limit` is `String(data.amount_in_limit_per_cycle)`. The README calls this field a cap and its timestamp an expiry; local production Move instead enforces a minimum input and a signing-time freshness window, which the skill retains explicitly.
+The initial skill missed the official quote API documented in the [dca-sdk 1.2.5 README](https://unpkg.com/@cetusprotocol/dca-sdk@1.2.5/README.md). Added GET `/dca/quote` request parameters, HTTP/business-error handling, and complete response-to-builder mapping. Frequency/count remain the request values; `per_cycle_in_amount_limit` is `String(data.amount_in_limit_per_cycle)`. The README calls this field a cap and its timestamp an expiry; production Move instead enforces a minimum input and a signing-time freshness window, which the skill retains explicitly.
 
 Read-only mainnet request using the README's input type, sender, frequency 3600 and count 2 returned code 200 with signer, coin_type, fee_rate, amount_in_limit_per_cycle, timestamp and signature. No frequency/count fields were returned. Verified the updated example with strict TypeScript checking and a live quote-to-unsigned-builder smoke check. No transaction was signed or submitted; keeper authorization and on-chain acceptance were not tested.
+
+## Contract source refresh (2026-11-30)
+
+CLMM: updated user integration notes for v16. Publication records v16; changelog still says planned/unreleased. Updated call target and user-facing operation availability, pending-liquidity receipt restrictions, loan fee accounting and raw router amount-bound semantics. Administrator workflows and ABIs are intentionally excluded. Integrate remains recorded v17; router diffs add caller-bound documentation without changing entrypoint signatures.
+
+DLMM: updated V2 effective-price integration notes. Added V2 effective stored/predicted-price APIs, rounding/range constraints, reward-checkpoint and volatility-preview semantics. DLMM remains recorded v10; Recorded Router v7 published-at differs from the prior SDK target. Both targets and the unresolved linkage boundary are recorded in the dedicated reference.
+
+Limitorder and DCA integration guidance remains unchanged. No new aggregator API or SDK compatibility claim is made.
+
+Validation: skill format, local Markdown links, and DLMM effective-price ABI comparison to production source. Prior SDK pins remain historical tested snapshots; no SDK version bump, chain submission, live deployment attestation, funded simulation or contract build/test was performed.

@@ -104,3 +104,9 @@ CLMM swaps use a borrow-then-repay pattern internally:
 3. Transaction reverts atomically if repayment is insufficient.
 
 This enables zero-capital atomic routing and powers multi-hop aggregators.
+
+## Router composition and v16 constraints
+
+The raw `cetus_integrate::router` and `router_with_partner` swap functions have no `amount_limit`; their amount parameters are not slippage limits. Enforce minimum net output for exact input, or cap input including fees / assert actual spend for exact output, in the same transaction. Price limits do not replace amount bounds. For two hops, also verify final output because a price limit can stop execution early. Compare balance deltas or start with a zero-valued output coin; returned coin balances can include pre-existing funds. Extreme-price exact-output rounding in low liquidity can require disproportionately large input.
+
+This differs from `pool_script::swap_*` wrappers above, which accept `amount_limit`. In v16, maintenance freezes and outstanding add-liquidity receipts block flash swaps; see [v16 integration](upgrade-v16.md).

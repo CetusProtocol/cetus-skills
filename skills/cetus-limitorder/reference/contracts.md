@@ -2,16 +2,9 @@
 
 ## Deployment provenance
 
-Checked 2026-10-26 against the user-provided `cetus-clmm-sui/limitorder` checkout at commit `6909b262aac6b54013df8efd967d359b46512feb` and published npm SDK tarballs. The source checkout was read only; unrelated untracked audit files were not used. These are recorded/configured addresses, not an independent live-chain deployment attestation.
+Reference snapshot: 2026-10-26. Published SDK configuration and the production interface may differ; verify deployment linkage before execution.
 
-Source fingerprints (SHA-256):
-
-| Source | Hash |
-|---|---|
-| `limitorder/sources/limit_order.move` | `3711f7b62b9679a278748fa8c64d55d3b52b0445179b3930c6fe9a8188ef4fac` |
-| `limitorder/sources/config.move` | `ad49eaef852c16d34b1d0a1f3b564b668438b0cef153d61ef5df75fa6bab3869` |
-
-Sources: local `limitorder/Published.toml`, `Move.toml`, and `sources/{limit_order,config}.move`; [limit-sdk 1.2.6 metadata](https://registry.npmjs.org/@cetusprotocol/limit-sdk/1.2.6) and its published `src/config/mainnet.ts` source map.
+Interface references: `limitorder/Published.toml`, `Move.toml`, and `sources/{limit_order,config}.move`; [limit-sdk 1.2.6 metadata](https://registry.npmjs.org/@cetusprotocol/limit-sdk/1.2.6) and its published `src/config/mainnet.ts` source map.
 
 | Item | Snapshot |
 |---|---|
@@ -23,7 +16,7 @@ Sources: local `limitorder/Published.toml`, `Move.toml`, and `sources/{limit_ord
 | SDK UserOrdersIndexer | `0x7f851ac19e438f97e78a5335eed4f12766a3a0ae94340bab7956a402f0e6212e` |
 | Clock | `0x6` |
 
-Local `config.move` has `VERSION = 4` while local publication metadata records v3. Treat the ABI below as a local-source snapshot; its equality to SDK-target bytecode was not verified. Prefer `limitMainnet` for SDK examples, and resolve/verify the deployment and live `package_version` before signing. Do not replace the call target with the original type package or assume the local v3 record is latest.
+`config.move` has `VERSION = 4` while publication metadata records v3. Treat the ABI below as a interface snapshot; its equality to SDK-target bytecode was not verified. Prefer `limitMainnet` for SDK examples, and resolve/verify the deployment and live `package_version` before signing. Do not replace the call target with the original type package or assume the local v3 record is latest.
 
 `checked_package_version` requires source `VERSION >= config.package_version`. Pair token whitelist enforcement follows `require_check_token_white_list`; the configured minimum amount is enforced during filling, not as a blanket opening minimum. Admin emergency-pause/ACL/config changes are outside the user-order workflow.
 

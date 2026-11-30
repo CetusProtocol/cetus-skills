@@ -86,7 +86,8 @@ import { Transaction } from '@mysten/sui/transactions'
 
 import { clmmMainnet } from '@cetusprotocol/sui-clmm-sdk'
 
-const CLMM_PACKAGE = clmmMainnet.clmm_pool.published_at
+// Use the intended v16 deployment; the pinned SDK may still target v15.
+const CLMM_PACKAGE = '0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd'
 const GLOBAL_CONFIG = '0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f'
 
 const coinTypeA = '0x2::sui::SUI'
@@ -176,3 +177,5 @@ change what the borrower repays** — the borrower always owes exactly `amount +
 | Atomic enforcement | `FlashLoanReceipt` has no `drop`; if it isn't consumed by a matching repay, the tx aborts and the borrow reverts. |
 | Pool gating | Disabled when the pool's `disable_flash_loan` status is set — `flash_loan` asserts `is_allow_flash_loan(pool)` (`EOperationNotPermitted`). |
 | Receipt match | Repay asserts `receipt.pool_id == pool`; plain `repay_flash_loan` also asserts `ref_fee_amount == 0`, and the partner repay asserts `partner_id` matches — else `EFlashLoanReceiptNotMatch` (code 20). |
+
+For v16, repay outstanding add-liquidity receipts before borrowing from the same pool. Maintenance freezes also block loans. With zero active liquidity, loan fees accrue to the protocol before referral accounting. See [v16 integration](upgrade-v16.md).
