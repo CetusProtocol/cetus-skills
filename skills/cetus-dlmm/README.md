@@ -160,14 +160,14 @@ Each liquidity position is represented as an NFT containing:
 
 ## Contract Addresses (Mainnet)
 
-Snapshot from the SDK mainnet configuration on 2026-10-21. `Package` is the original type identity; `Published At` is the upgrade used for Move calls. Prefer the SDK configuration over hardcoded call targets.
+Router target updated from the publication record on 2026-11-30; remaining entries retain the 2026-10-21 SDK snapshot. `Package` is the original type identity; `Published At` is the upgrade used for Move calls. Prefer the SDK configuration over hardcoded call targets.
 
 | Object | Address |
 |--------|---------|
 | DLMM Package | `0x5664f9d3fd82c84023870cfbda8ea84e14c8dd56ce557ad2116e0668581a682b` |
 | DLMM Published At | `0x6b989f9b05bd11a00f1c7779443d66802c5e71631f59e87be5d2a616991f151e` |
 | Router Package | `0x8d389fa25cb08ebc5e520bc520ed394eed9e62b56b7868acb398bf298b8a76f3` |
-| Router Published At | `0x8937cf16447e9fd8f0db24f1e05364be0422585e0954b86afb18693510b6ca5b` |
+| Router Published At | `0x7fc44c7ed805d52d8e40379f5a730125c97b8a5edc43744c121f1d2236da139e` |
 | GlobalConfig | `0xf31b605d117f959b9730e8c07b08b856cb05143c5e81d5751c90d2979e82f599` |
 | Registry | `0xb1d55e7d895823c65f98d99b81a69436cf7d1638629c9ccb921326039cda1f1b` |
 | Versioned | `0x05370b2d656612dd5759cbe80463de301e3b94a921dfc72dd9daa2ecdeb2d0a8` |
@@ -234,3 +234,7 @@ Note: `published_at` addresses change with contract upgrades. Other object IDs r
 ## License
 
 This skill documentation is provided as-is for use with Claude Code.
+
+## Effective-price integration update
+
+Read [V2 effective prices and source/deployment boundaries](reference/upgrade-v10.md) before exact quotes or liquidity distribution. Use stored/predicted pool prices rather than assuming every group follows a single analytical formula. The Router publication target differs from the prior SDK snapshot; validate deployment linkage before signing.

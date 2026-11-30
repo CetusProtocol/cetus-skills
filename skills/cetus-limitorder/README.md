@@ -22,4 +22,4 @@ Example requests:
 
 Price is human **target per pay**, while the contract uses an inverse rate scaled by 10^18 and adjusted for coin decimals. Expiry is Unix milliseconds. Orders are shared objects; filling, claiming, cancellation, and keeper deletion are separate operations. Builders return unsigned transactions; wallet signing is a separate action.
 
-Start with [SKILL.md](SKILL.md), then load [user operations](reference/orders.md), [keeper integration](reference/keeper.md), or [contract signatures and deployment provenance](reference/contracts.md) as needed. The local contract publication record and current SDK call target differ; the provenance reference explains the boundary.
+Start with [SKILL.md](SKILL.md), then load [user operations](reference/orders.md), [keeper integration](reference/keeper.md), or [contract signatures and deployment provenance](reference/contracts.md) as needed. The contract publication record and current SDK call target differ; the provenance reference explains the boundary.

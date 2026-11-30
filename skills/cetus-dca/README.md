@@ -1,6 +1,6 @@
 # Cetus DCA Skill
 
-Create recurring token-purchase orders on Sui, read their schedules and balances, withdraw accrued output, and cancel pending orders. Keeper references cover production signatures and atomic execution against the user-provided Cetus DCA contract.
+Create recurring token-purchase orders on Sui, read their schedules and balances, withdraw accrued output, and cancel pending orders. Keeper references cover production signatures and atomic execution against the Cetus DCA interface.
 
 Install the skill from this repository:
 

@@ -26,7 +26,7 @@ Request a fresh signed quote from the official **GET `https://api-sui.cetus.zone
 | `data.fee_rate`, `timestamp`, `signature` | Copy to the same-named parameters |
 | User deposit and output bounds | `in_coin_amount`, `per_cycle_min_out_amount`, `per_cycle_max_out_amount` |
 
-The response does **not** echo frequency/count. Keep the request values; do not read them from the quote or change signed parameters after fetching. `signer` identifies the oracle, not the order creator. The README describes the input limit as a cap, but this local production contract checks `in_amount_per_cycle >= in_amount_limit_per_cycle`; use it as the minimum input constraint. `timestamp` is the signing timestamp in seconds, validated against `oracle_valid_duration`, not a standalone expiry deadline. See [signature bytes](keeper.md#oracle-opening-authorization).
+The response does **not** echo frequency/count. Keep the request values; do not read them from the quote or change signed parameters after fetching. `signer` identifies the oracle, not the order creator. The README describes the input limit as a cap, but this production contract checks `in_amount_per_cycle >= in_amount_limit_per_cycle`; use it as the minimum input constraint. `timestamp` is the signing timestamp in seconds, validated against `oracle_valid_duration`, not a standalone expiry deadline. See [signature bytes](keeper.md#oracle-opening-authorization).
 
 ```typescript
 import type { OpenDcaOrderParams } from '@cetusprotocol/dca-sdk'

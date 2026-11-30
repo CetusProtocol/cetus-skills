@@ -2,16 +2,9 @@
 
 ## Deployment provenance
 
-Checked 2026-10-26 against the user-provided `cetus-clmm-sui/cetus_dca` checkout at commit `6909b262aac6b54013df8efd967d359b46512feb` and published npm SDK tarballs. The source checkout was read only; unrelated untracked audit files were not used. These are recorded/configured addresses, not an independent live-chain deployment attestation.
+Reference snapshot: 2026-10-26. Published SDK configuration and the production interface may differ; verify deployment linkage before execution.
 
-Source fingerprints (SHA-256):
-
-| Source | Hash |
-|---|---|
-| `cetus_dca/sources/order.move` | `0766549bf12ca3cae2e228ad5907447511e99c69984bdce588389c799dfbc989` |
-| `cetus_dca/sources/config.move` | `97a9f58f17b3cafc42f153c24211e38327414ed154a76650a6a6181655e52635` |
-
-Sources: local `cetus_dca/Published.toml`, `sources/{order,config}.move`, and `Audit/mainnet-v4-source.md`; [dca-sdk 1.2.5 metadata](https://registry.npmjs.org/@cetusprotocol/dca-sdk/1.2.5) and its published mainnet configuration source map.
+Interface references: `cetus_dca/Published.toml`, `sources/{order,config}.move`; [dca-sdk 1.2.5 metadata](https://registry.npmjs.org/@cetusprotocol/dca-sdk/1.2.5) and its published mainnet configuration source map.
 
 | Item | Snapshot |
 |---|---|
@@ -23,7 +16,7 @@ Sources: local `cetus_dca/Published.toml`, `sources/{order,config}.move`, and `A
 | ProtocolFeeVault | Resolve `config::InitEvent.protocol_fee_vault_id`; not supplied by SDK config |
 | Clock | `0x6` |
 
-Local publication version and source `VERSION` are 4; the SDK's `dca.version` field remains 2 despite targeting the same v4 published-at address. It is not the package gate. The local alignment report records earlier source/linkage verification, which was not rerun for this documentation change. Check live config/ACL state before execution.
+Recorded publication version and source `VERSION` are 4; the SDK's `dca.version` field remains 2 despite targeting the same v4 published-at address. It is not the package gate. Check live config/ACL state before execution.
 
 `checked_package_version` requires source `VERSION >= config.package_version`. Initialization defaults (60-second minimum frequency, 2-cycle minimum, 300-second signature duration, threshold 2) are mutable config, not universal integration constants. Admin pause/role/fee-vault management is outside the user-order workflow.
 

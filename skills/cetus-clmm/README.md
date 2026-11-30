@@ -104,12 +104,12 @@ Each liquidity position is represented as an NFT containing:
 
 ## Contract Addresses (Mainnet)
 
-Snapshot from the SDK mainnet configuration on 2026-10-21. `Package` is the original type identity; `Published At` is the upgrade used for Move calls. Prefer the SDK configuration over hardcoded call targets.
+CLMM call target updated from mainnet publication record v16 on 2026-11-30; other entries retain the SDK snapshot from 2026-10-21. `Package` is the original type identity; `Published At` is the upgrade used for Move calls. Prefer the SDK configuration over hardcoded call targets.
 
 | Object | Address |
 |--------|---------|
 | CLMM Package | `0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb` |
-| CLMM Published At | `0x260693ec785a6e6c9d81d58c7d2ff72f1288ae0fa6a9725abe05a6478b11f084` |
+| CLMM Published At | `0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd` |
 | Integrate Package | `0x996c4d9480708fb8b92aa7acf819fb0497b5ec8e65ba06601cae2fb6db3312c3` |
 | Integrate Published At | `0x9ee0534b703b14457aee7698ea3a07a5080f954ed2b7e9910fbb7a55506824fa` |
 | GlobalConfig | `0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f` |
@@ -168,3 +168,7 @@ Note: `published_at` addresses change with contract upgrades. Other object IDs r
 ## License
 
 This skill documentation is provided as-is for use with Claude Code.
+
+## CLMM v16 update
+
+Read [v16 user integration](reference/upgrade-v16.md) for the current publication snapshot, SDK compatibility boundary, pool operation availability, pending-liquidity receipt restrictions, and fee accounting. The SDK pins above remain the previously tested matrix; v16 compatibility has not been tested.

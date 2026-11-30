@@ -31,6 +31,6 @@ Aggregator flow: `find_routes` → `request_id` → `swap_v3` → unsigned bytes
 
 ## Order skill source boundaries
 
-Limit-order and DCA references are based on the user-provided `cetus-clmm-sui` checkout and published SDK tarballs. Each contract reference records source fingerprints and deployment differences. Do not equate local publication records, SDK version fields, and live chain state. Use production entrypoints only; test helpers differ from production semantics.
+Limit-order and DCA references describe production interfaces and published SDK configuration. Keep deployment differences explicit and cite publicly accessible sources where available. Do not equate publication records, SDK version fields, and live chain state. Use production entrypoints only; test helpers differ from production semantics.
 
 Limit-order expiry is milliseconds and its rate is the inverse of human target-per-pay price. DCA times are seconds, fees come from the input coin, and opening requires authorized oracle signatures. The DCA SDK close builder cancels pending orders; it does not delete them. Both protocols use shared indexed order objects and require external execution infrastructure.
