@@ -139,4 +139,4 @@ transfer::public_transfer(coin::from_balance(balance_b, ctx), ctx.sender());
 
 Unlike CLMM (single `liquidity` value per position), DLMM stores per-bin shares.
 
-For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v10.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
+For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v11.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.

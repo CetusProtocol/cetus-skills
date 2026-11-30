@@ -67,3 +67,5 @@ const collect_payload = await sdk.Position.collectRewardAndFeePayload([
 
 const txn = await sdk.FullClient.sendTransaction(signer, collect_payload)
 ```
+
+For v11, use full-width V2 growth/checkpoint views for exact fee/reward calculations; legacy projections and raw packed arrays are not complete u256 values. See [v11 integration](upgrade-v11.md).

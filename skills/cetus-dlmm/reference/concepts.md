@@ -97,4 +97,4 @@ Amount formula: `amount = human_amount * 10^decimals`.
 - **Wide range (±50 bins)** → passive, lower IL, lower fee yield.
 - **Strategy choice** scales with the range: `Spot` for wide passive positions, `Curve` for balanced, `BidAsk` for tight market-making spreads.
 
-For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v10.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
+For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v11.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.

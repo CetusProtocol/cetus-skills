@@ -112,4 +112,4 @@ transfer::public_transfer(coin::from_balance(coin_a, ctx), ctx.sender());
 transfer::public_transfer(coin::from_balance(coin_b, ctx), ctx.sender());
 ```
 
-For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v10.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
+For exact price and liquidity calculations across existing and missing groups, follow [V2 effective-price rules](upgrade-v11.md). Generic bin-price helpers alone do not reproduce stored legacy prices and V2 rounding.
